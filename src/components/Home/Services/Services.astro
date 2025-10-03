@@ -1,0 +1,70 @@
+---
+
+---
+
+<section class="services">
+    <h1>Nuestros Servicios</h1>
+    <div class="services-cards-container">
+        <a href="#" class="services-card">Detalles florales</a>
+        <a href="#" class="services-card">Eventos / Decoraciones</a>
+        <a href="#" class="services-card">Condolencias</a>
+        <a href="#" class="services-card">Ideas Personalizadas</a>
+    </div>
+</section>
+
+<style>
+    .services {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        gap: 2rem;
+    }
+
+    .services h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: #333;
+    }
+
+    .services-cards-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        gap: 2rem;
+    }
+
+     .services-card {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0.75rem 1.5rem;
+        background-color: #E4BC04;
+        color: #fff;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: bold;
+        border-radius: 8px;
+        transition: background 0.3s;
+        width: 100%;
+        max-width: 300px;
+        height: 30px;
+    }
+
+    .services-cards-container .services-card:hover {
+        background-color: #c9a504;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .services-cards-container {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .services h1 {
+            font-size: 2rem;
+        }
+    }
+</style>

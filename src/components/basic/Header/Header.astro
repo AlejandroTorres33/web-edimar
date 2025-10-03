@@ -1,0 +1,111 @@
+---
+---
+<!-- HEADER FIJO -->
+<header>
+    <div class="navbar">
+        <!-- LOGO -->
+        <div class="logo">🌸 Floristería EDIMAR</div>
+        <!-- ICONO HAMBURGUESA -->
+        <button class="hamburger" id="hamburger">&#9776;</button>
+    </div>
+</header>
+
+<!-- MENÚ OCULTO -->
+<nav class="menu" id="menu">
+    <!-- BOTÓN CERRAR -->
+    <button class="close-btn" id="close">&times;</button>
+    <a href="/">Inicio</a>
+    <a href="https://drive.google.com/file/d/1gIZOy1izIcpQVmoY4juR1hMD8nkkasZQ/view?usp=sharing">Productos y Servicios</a>
+    <a href="https://drive.google.com/file/d/1gIZOy1izIcpQVmoY4juR1hMD8nkkasZQ/view?usp=sharing">Eventos</a>
+    <a href="https://drive.google.com/file/d/1gIZOy1izIcpQVmoY4juR1hMD8nkkasZQ/view?usp=sharing">Galería</a>
+    <a href="https://wa.me/573115113891">Contacto</a>
+    <img src="/logoHeader.svg" alt="">
+</nav>
+
+<style>
+
+    /* === HEADER FIJO === */
+    header {
+        width: 100%; /* Ocupa todo el ancho */
+        background: #fff; /* Fondo blanco */
+        border-bottom: 1px solid #eee; /* Línea sutil debajo del header */
+        position: relative; /* Fija en la parte superior */
+        top: 0;
+        left: 0;
+        z-index: 0; /* Se asegura de que quede por encima de todo */
+    }
+
+    /* === NAVBAR PRINCIPAL === */
+    .navbar {
+        display: flex; /* Flexbox para alinear logo y hamburguesa */
+        justify-content: space-between; /* Espacio entre logo y botón */
+        align-items: center; /* Centra verticalmente */
+        padding: 1rem; /* Espaciado interno */
+        max-width: 1200px; /* Ancho máximo */
+        margin: 0 auto; /* Centra en pantallas grandes */
+    }
+
+    /* === LOGO === */
+    .logo {
+        font-size: 1.5rem; /* Tamaño grande */
+        font-weight: bold; /* Negrita */
+        color: #2d2d2d; /* Gris oscuro */
+    }
+
+    /* === BOTÓN HAMBURGUESA === */
+    .hamburger {
+        font-size: 1.8rem; /* Tamaño del ícono */
+        cursor: pointer; /* Cursor tipo "mano" */
+        border: none; /* Sin bordes */
+        background: none; /* Sin fondo */
+        color: #2d2d2d; /* Gris oscuro */
+    }
+
+    /* === MENÚ DESPLEGABLE === */
+    .menu {
+        position: absolute; /* Fijo para que ocupe toda la altura */
+        top: 0;
+        /* right: -100%; Oculto a la derecha por defecto */
+        width: 70%; /* Ocupa 70% del ancho de la pantalla */
+        max-width: 300px;
+        /* height: 100%; Toda la altura de la ventana */
+        background: #fff; /* Fondo blanco */
+        box-shadow: -2px 0 6px rgba(0, 0, 0, 0.2); /* Sombra lateral */
+        transition: right 0.3s ease; /* Animación suave */
+        padding: 2rem; /* Espaciado interno */
+        display: none;
+        /* display: flex; Columna flexible */
+        flex-direction: column; /* Las opciones se alinean en columna */
+        gap: 1.5rem; /* Espaciado entre opciones */
+    }
+
+    /* === MENÚ ACTIVO (VISIBLE) === */
+    .menu.active {
+        right: 0; /* Se mueve a la vista desde la derecha */
+        display: flex;
+    }
+    /* === LINKS DEL MENÚ === */
+    .menu a {
+        text-decoration: none; /* Sin subrayado */
+        font-size: 1.2rem; /* Tamaño medio/grande */
+        color: #2d2d2d; /* Gris oscuro */
+        transition: color 0.3s ease; /* Cambio suave de color */
+    }
+
+    .menu a:hover {
+        color: #e63946; /* Color rojo atractivo al pasar el mouse */
+    }
+
+    /* === BOTÓN PARA CERRAR MENÚ === */
+    .close-btn {
+        align-self: flex-end; /* Se alinea a la derecha */
+        font-size: 1.8rem; /* Tamaño grande */
+        cursor: pointer; /* Cursor de mano */
+        background: none; /* Sin fondo */
+        border: none; /* Sin bordes */
+        margin-bottom: 1rem; /* Espacio debajo */
+        color: #2d2d2d; /* Gris oscuro */
+    }
+</style>
+
+<script src="./HeaderScript.js"></script>

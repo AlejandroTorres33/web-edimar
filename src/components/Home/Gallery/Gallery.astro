@@ -1,0 +1,81 @@
+---
+
+---
+
+<section class="gallery">
+    <h1>Nuestros Servicios</h1>
+    <div class="gallery-content">
+        <div class="gallery-content-card">
+            <img src="/homeDetalles.jpg" alt="Imagen de ejemplo" />
+            <h3>Detalles</h3>
+        </div>
+        <div class="gallery-content-card">
+            <img src="/homeEventos.jpg" alt="Imagen de ejemplo" />
+            <h3>Eventos / Decoraciones</h3>
+        </div>
+        <div class="gallery-content-card">
+            <img src="/ramo1.jpg" alt="Imagen de ejemplo"/>
+            <h3>Condolencias</h3>
+        </div>        
+        <div class="gallery-content-card">
+            <img src="/img-fechaEspecial.png" alt="Imagen de ejemplo" />
+            <h3>Fechas Especiales</h3>
+        </div>
+        <div class="gallery-content-card">
+            <img src="/homeIdeasPersonalizadas.jpg" alt="Imagen de ejemplo" />
+            <h3>Ideas Personalizadas</h3>
+        </div>
+    </div>
+</section>
+
+<style>
+    .gallery {
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .gallery-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 1rem;
+        gap: 2rem;
+    }
+    /* Columna de la imagen */
+    .gallery-content-card {
+        cursor: pointer;
+    }
+
+    .gallery-content-card img {
+        /* max-width: 100%;
+        height: auto;
+        max-height: 300px; */
+        width: 100%;
+        height: 250px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .gallery-content-card:hover {
+        transform: scale(1.05);
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    .gallery h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: #333;
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+        .gallery-content {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .gallery h1 {
+            font-size: 2rem;
+        }
+    }
+</style>
