@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://floristeriaedimar.com/sitemap.xml

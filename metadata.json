@@ -1,0 +1,6 @@
+{
+  "name": "Floristería Edimar",
+  "description": "Botanical minimalism & fine floral design boutique with online collection, wedding services, subscriptions, and dark mode theme persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

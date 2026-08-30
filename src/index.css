@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #C07A76;
+  --color-brand-light: #E29B97;
+  --color-brand-hover: #B06B67;
+  --color-brand-light-hover: #D48A86;
+
+  --color-surface: #FAF9F6;
+  --color-surface-alt: #EFECE6;
+  --color-surface-dark: #141412;
+  --color-surface-dark-alt: #1A1917;
+  --color-surface-dark-muted: #22211E;
+
+  --color-heading: #1E1D1B;
+  --color-heading-dark: #F4F3F0;
+
+  --color-body: #2C2B29;
+  --color-body-dark: #E6E4E0;
+
+  --color-muted: #4A4843;
+  --color-muted-dark: #C8C5BD;
+
+  --color-subtle: #605E59;
+  --color-subtle-dark: #B0ACA5;
+
+  --color-caption: #706E69;
+  --color-caption-dark: #A09D96;
+
+  --color-border: #EAE8E2;
+  --color-border-dark: #282724;
+  --color-border-input-dark: #2E2D2A;
+
+  --color-nav: #666460;
+  --color-feature: #75736D;
+  --color-feature-dark: #9A968E;
+  --color-hero-dark: #181816;
+  --color-muted-subtle-dark: #B5B2AA;
+  --color-copyright-dark: #6A6862;
+}
+
+.font-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-sans {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+*:focus-visible {
+  outline: 2px solid #C07A76;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 9999;
+  padding: 12px 24px;
+  background: #C07A76;
+  color: white;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
