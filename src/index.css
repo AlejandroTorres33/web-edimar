@@ -1,42 +1,44 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #C07A76;
-  --color-brand-light: #E29B97;
-  --color-brand-hover: #B06B67;
-  --color-brand-light-hover: #D48A86;
+  --color-brand: #76243B;
+  --color-brand-light: #D6B766;
+  --color-brand-hover: #5D1A2E;
+  --color-brand-light-hover: #E8CF88;
+  --color-brand-leaf: #46633B;
+  --color-brand-plum: #5B3B63;
 
-  --color-surface: #FAF9F6;
-  --color-surface-alt: #EFECE6;
-  --color-surface-dark: #141412;
-  --color-surface-dark-alt: #1A1917;
-  --color-surface-dark-muted: #22211E;
+  --color-surface: #FBF8EF;
+  --color-surface-alt: #F1EBDD;
+  --color-surface-dark: #172019;
+  --color-surface-dark-alt: #1E2921;
+  --color-surface-dark-muted: #29362B;
 
-  --color-heading: #1E1D1B;
-  --color-heading-dark: #F4F3F0;
+  --color-heading: #34221F;
+  --color-heading-dark: #F8F1DF;
 
-  --color-body: #2C2B29;
-  --color-body-dark: #E6E4E0;
+  --color-body: #352F28;
+  --color-body-dark: #EEE8D9;
 
-  --color-muted: #4A4843;
-  --color-muted-dark: #C8C5BD;
+  --color-muted: #564D42;
+  --color-muted-dark: #D2C7B1;
 
-  --color-subtle: #605E59;
-  --color-subtle-dark: #B0ACA5;
+  --color-subtle: #6D6254;
+  --color-subtle-dark: #BEB29A;
 
-  --color-caption: #706E69;
-  --color-caption-dark: #A09D96;
+  --color-caption: #746B5E;
+  --color-caption-dark: #B7AD98;
 
-  --color-border: #EAE8E2;
-  --color-border-dark: #282724;
-  --color-border-input-dark: #2E2D2A;
+  --color-border: #E8DDC6;
+  --color-border-dark: #38443A;
+  --color-border-input-dark: #485548;
 
-  --color-nav: #666460;
-  --color-feature: #75736D;
-  --color-feature-dark: #9A968E;
-  --color-hero-dark: #181816;
-  --color-muted-subtle-dark: #B5B2AA;
-  --color-copyright-dark: #6A6862;
+  --color-nav: #615747;
+  --color-feature: #6A604F;
+  --color-feature-dark: #B8AA8C;
+  --color-hero-dark: #1B261D;
+  --color-muted-subtle-dark: #C6BBA5;
+  --color-copyright-dark: #9B917C;
 }
 
 .font-serif {
@@ -45,6 +47,40 @@
 
 .font-sans {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+main h1,
+main h2,
+main h3 {
+  text-wrap: balance;
+}
+
+main h1 {
+  max-inline-size: 18ch;
+  font-size: clamp(2.25rem, 1.5rem + 3.6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+main h2 {
+  max-inline-size: 27ch;
+  font-size: clamp(1.875rem, 1.5rem + 1.75vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.section-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-description {
+  max-inline-size: 62ch;
+  line-height: 1.7;
+  text-wrap: pretty;
 }
 
 html {
@@ -67,7 +103,7 @@ html {
 }
 
 *:focus-visible {
-  outline: 2px solid #C07A76;
+  outline: 2px solid #76243B;
   outline-offset: 2px;
 }
 
@@ -77,7 +113,7 @@ html {
   left: 16px;
   z-index: 9999;
   padding: 12px 24px;
-  background: #C07A76;
+  background: #76243B;
   color: white;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 12px;
@@ -89,4 +125,19 @@ html {
 
 .skip-link:focus {
   top: 16px;
+}
+
+.edimar-dialog {
+  color: inherit;
+}
+
+.edimar-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.edimar-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(17 29 21 / 72%);
+  backdrop-filter: blur(5px);
 }

@@ -1,7 +1,8 @@
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef } from 'react';
 import { Product } from '../types';
-import { X, Sparkles, MessageSquare } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { ArrowUpRight, Flower2, Sparkles, X } from 'lucide-react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 
 interface ProductQuickViewModalProps {
   product: Product | null;
@@ -9,140 +10,135 @@ interface ProductQuickViewModalProps {
 }
 
 export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({ product, onClose }) => {
-  const modalRef = useRef<HTMLDivElement>(null);
-
-  const handleKeyDown = useCallback((e: KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      onClose();
-      return;
-    }
-
-    if (e.key === 'Tab' && modalRef.current) {
-      const focusable = modalRef.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      );
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-
-      if (e.shiftKey) {
-        if (document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        }
-      } else {
-        if (document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    }
-  }, [onClose]);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (product) {
-      document.addEventListener('keydown', handleKeyDown);
-      return () => document.removeEventListener('keydown', handleKeyDown);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (product && !dialog.open) {
+      dialog.showModal();
+      closeButtonRef.current?.focus();
+    } else if (!product && dialog.open) {
+      dialog.close();
     }
-  }, [product, handleKeyDown]);
+  }, [product]);
+
+  const quoteUrl = product
+    ? `https://wa.me/573115113891?text=${encodeURIComponent(`Hola, estoy interesado en el arreglo "${product.name}". ¿Me pueden compartir más información?`)}`
+    : undefined;
 
   return (
-    <AnimatePresence>
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="product-quick-view-title"
+      onCancel={() => onClose()}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          onClose();
+        }
+      }}
+      onClose={() => {
+        if (product) onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) dialogRef.current?.close();
+      }}
+      className="edimar-dialog fixed inset-0 m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-5xl overflow-y-auto rounded-[1.75rem] border-0 bg-transparent p-0 text-body shadow-2xl outline-none dark:text-body-dark"
+    >
       {product && (
-        <div
-          ref={modalRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Vista rápida de ${product.name}`}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: 'easeOut' }}
+          className="relative grid overflow-hidden rounded-[1.75rem] border border-brand-light/50 bg-surface shadow-2xl dark:bg-surface-dark-alt md:grid-cols-[1.05fr_.95fr]"
         >
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
-          />
-
-          {/* Modal Window */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            className="relative bg-white dark:bg-surface-dark-alt border border-border dark:border-border-dark max-w-4xl w-full overflow-hidden shadow-2xl z-10 my-8"
-          >
-            {/* Close Button */}
+          <div className="group relative aspect-[4/3] max-h-[38vh] overflow-hidden bg-surface-alt dark:bg-surface-dark-muted md:aspect-auto md:max-h-none md:min-h-[36rem]">
+            <img
+              src={product.image}
+              alt={product.name}
+              referrerPolicy="no-referrer"
+              width="900"
+              height="1200"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]"
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#172019]/75 to-transparent px-6 pb-6 pt-16 text-white sm:px-8">
+              <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-light">
+                <Flower2 className="h-4 w-4" aria-hidden="true" />
+                Diseño artesanal Edimar
+              </span>
+            </div>
             <button
+              ref={closeButtonRef}
+              type="button"
+              autoFocus
               onClick={onClose}
               aria-label="Cerrar vista rápida"
-              className="absolute top-4 right-4 z-20 p-2 bg-white/80 dark:bg-border-dark/80 text-heading dark:text-body-dark hover:text-brand rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-surface/90 text-heading shadow-lg backdrop-blur transition-colors hover:bg-white hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:bg-surface-dark/90 dark:text-heading-dark dark:hover:bg-surface-dark"
             >
-              <X className="w-5 h-5" />
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2">
-              
-              {/* Product Image */}
-              <div className="relative aspect-square bg-surface-alt dark:bg-surface-dark-muted overflow-hidden">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center"
-                />
+          <div className="flex flex-col justify-between gap-8 p-6 sm:p-9 md:p-10">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-brand">
+                  Colección floral
+                </span>
                 {product.tag && (
-                  <span className="absolute top-4 left-4 bg-brand text-white text-[10px] font-sans tracking-widest uppercase px-3 py-1 font-bold">
+                  <span className="rounded-full border border-brand-light/70 bg-brand-light/20 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-heading dark:text-heading-dark">
                     {product.tag}
                   </span>
                 )}
               </div>
+              <h2
+                id="product-quick-view-title"
+                className="mt-3 font-serif text-3xl leading-tight text-heading dark:text-heading-dark sm:text-4xl"
+              >
+                {product.name}
+              </h2>
+              <p className="mt-4 max-w-md text-sm leading-6 text-muted dark:text-muted-dark">
+                Un arreglo floral preparado a mano para acompañar tus momentos especiales.
+                Consulta disponibilidad y detalles con nuestro equipo.
+              </p>
 
-              {/* Product Details */}
-              <div className="p-6 sm:p-8 flex flex-col justify-between text-left space-y-6 max-h-[80vh] overflow-y-auto">
-                <div className="space-y-4">
-                  <div>
-                    <span className="text-[11px] uppercase tracking-[0.25em] font-sans text-brand font-semibold">
-                      BOTANICAL ARRANGEMENT
-                    </span>
-                    <h2 className="font-serif text-2xl sm:text-3xl text-heading dark:text-heading-dark font-normal mt-1">
-                      {product.name}
-                    </h2>
-                  </div>
-
-                  {/* Included Stems */}
-                  <div>
-                    <h4 className="text-xs uppercase font-sans font-semibold tracking-wider text-muted dark:text-muted-dark mb-2 flex items-center space-x-1">
-                      <Sparkles className="w-3.5 h-3.5 text-brand" aria-hidden="true" />
-                      <span>Included Stems & Foliage</span>
-                    </h4>
-                    <ul className="grid grid-cols-2 gap-1.5 text-xs text-caption dark:text-caption-dark font-sans">
-                      {product.stems.map((stem, i) => (
-                        <li key={i} className="flex items-center space-x-1.5">
-                          <span className="w-1 h-1 rounded-full bg-brand" aria-hidden="true" />
-                          <span>{stem}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Quote Button */}
-                  <a
-                    href={`https://wa.me/573115113891?text=Hola%2C%20estoy%20interesado%20en%20el%20arreglo%20%22${encodeURIComponent(product.name)}%22`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center space-x-2 w-full py-3 bg-heading dark:bg-surface text-surface dark:text-heading text-xs uppercase tracking-wider font-semibold hover:bg-brand dark:hover:bg-brand dark:hover:text-white transition-colors"
-                  >
-                    <MessageSquare className="w-4 h-4" aria-hidden="true" />
-                    <span>Cotiza este arreglo</span>
-                  </a>
-                </div>
+              <div className="mt-8 border-t border-border pt-6 dark:border-border-dark">
+                <h3 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.17em] text-heading dark:text-heading-dark">
+                  <Sparkles className="h-4 w-4 text-brand-light" aria-hidden="true" />
+                  Flores y follajes
+                </h3>
+                <ul className="mt-4 grid grid-cols-1 gap-2.5 text-sm text-muted dark:text-muted-dark sm:grid-cols-2">
+                  {product.stems.map((stem) => (
+                    <li key={stem} className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-leaf" aria-hidden="true" />
+                      <span>{stem}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-
             </div>
 
-          </motion.div>
-        </div>
+            <div>
+              <a
+                href={quoteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-14 w-full items-center justify-between gap-4 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/15 transition-colors hover:bg-brand-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              >
+                <span>Consultar por WhatsApp</span>
+                <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+              </a>
+              <p className="mt-3 text-center text-[11px] leading-5 text-caption dark:text-caption-dark">
+                Te ayudamos a personalizarlo según la ocasión.
+              </p>
+            </div>
+          </div>
+        </motion.div>
       )}
-    </AnimatePresence>
+    </dialog>
   );
 };

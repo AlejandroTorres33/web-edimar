@@ -1,28 +1,30 @@
-import { motion } from 'motion/react';
-import { MessageSquare } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 
 export const FloatingContactButton: React.FC = () => {
-  const handleWhatsApp = () => {
-    window.open('https://wa.me/573115113891?text=Hola%2C%20estoy%20interesado%2F%20en%20sus%20arreglos%20florales', '_blank');
-  };
-
   return (
-    <div className="fixed bottom-6 right-6 z-40">
-      <motion.button
+    <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
+      <a
         id="floating-contact-btn"
-        onClick={handleWhatsApp}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        className="group flex items-center space-x-2.5 bg-heading dark:bg-surface text-surface dark:text-heading px-4 py-3 shadow-2xl border border-brand/40 hover:border-brand transition-all duration-300 font-sans text-xs tracking-wider uppercase font-semibold"
-        aria-label="Contactar Floristería Edimar por WhatsApp"
+        href="https://wa.me/573115113891?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20arreglos%20florales."
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group inline-flex min-h-14 items-center gap-3 rounded-full border border-brand-light/70 bg-surface py-1.5 pl-1.5 pr-4 text-heading shadow-xl shadow-[#172019]/15 transition-transform hover:-translate-y-0.5 hover:border-brand-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand dark:bg-surface-dark-alt dark:text-heading-dark"
+        aria-label="Escríbenos por WhatsApp; se abre en una pestaña nueva"
       >
-        <div className="relative flex items-center justify-center">
-          <span className="absolute -top-1 -right-1 w-2 h-2 bg-brand rounded-full animate-ping" />
-          <span className="w-2 h-2 bg-brand rounded-full" />
-          <MessageSquare className="w-4 h-4 ml-1.5 text-brand" aria-hidden="true" />
-        </div>
-        <span className="hidden sm:inline-block font-medium">WhatsApp</span>
-      </motion.button>
+        <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-[#123320] shadow-inner">
+          <MessageCircle className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <span className="leading-tight">
+          <span className="block text-xs font-bold tracking-wide">WhatsApp</span>
+          <span className="mt-0.5 hidden text-[10px] text-muted dark:text-muted-dark sm:block">
+            Atención directa
+          </span>
+        </span>
+        <ArrowUpRight
+          className="ml-1 h-4 w-4 text-brand transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          aria-hidden="true"
+        />
+      </a>
     </div>
   );
 };

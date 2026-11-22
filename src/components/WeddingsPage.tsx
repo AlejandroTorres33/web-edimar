@@ -1,13 +1,25 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Calendar, Check, HeartHandshake, Sparkles, Users } from 'lucide-react';
 import { OCCASIONS_IMAGE } from '../data/products';
 import { WeddingInquiry } from '../types';
-import { Calendar, HeartHandshake, Sparkles, ArrowLeft } from 'lucide-react';
+import { EditorialPageHero } from './EditorialPageHero';
 
 const WHATSAPP_NUMBER = '573115113891';
+const inputClassName =
+  'min-h-12 w-full rounded-xl border border-border bg-surface px-4 py-3 text-base leading-6 text-heading placeholder:text-caption focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 dark:border-border-input-dark dark:bg-surface-dark-muted dark:text-body-dark dark:placeholder:text-caption-dark sm:text-sm';
+const labelClassName =
+  'mb-2 block text-xs font-semibold tracking-wide text-heading dark:text-heading-dark';
+
+const floralServices = [
+  'Ramo de Novia',
+  'Flores de Dama de Honor',
+  'Botonaduras',
+  'Arco de Ceremonia',
+  'Centros de Mesa',
+  'Otro',
+];
 
 export const WeddingsPage: React.FC = () => {
-  const navigate = useNavigate();
   const [formData, setFormData] = useState<WeddingInquiry>({
     name: '',
     phone: '',
@@ -15,202 +27,250 @@ export const WeddingsPage: React.FC = () => {
     venueLocation: '',
     guestCount: 100,
     floralServicesNeeded: ['Ramo de Novia', 'Centros de Mesa'],
-    colorPalette: 'Rosa Pálido, Nude y Rosa Empolvado',
+    colorPalette: 'Rosa pálido, nude y rosa empolvado',
     notes: '',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
 
-    const lines = ['Hola, me gustaría solicitar una consulta de boda.', ''];
-    lines.push(`*Nombre:* ${formData.name}`);
+    const lines = [
+      'Hola, me gustaría solicitar una consulta de boda.',
+      '',
+      `*Nombre:* ${formData.name}`,
+      `*Teléfono:* ${formData.phone}`,
+      `*Invitados:* ${formData.guestCount}`,
+    ];
     if (formData.eventDate) lines.push(`*Fecha:* ${formData.eventDate}`);
     if (formData.venueLocation) lines.push(`*Ubicación:* ${formData.venueLocation}`);
     if (formData.floralServicesNeeded.length > 0) {
       lines.push(`*Servicios:* ${formData.floralServicesNeeded.join(', ')}`);
     }
+    if (formData.colorPalette) lines.push(`*Paleta de color:* ${formData.colorPalette}`);
     if (formData.notes) lines.push(`*Notas:* ${formData.notes}`);
 
-    const message = encodeURIComponent(lines.join('\n'));
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank');
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
-  const handleCheckboxToggle = (service: string) => {
-    setFormData((prev) => {
-      const exists = prev.floralServicesNeeded.includes(service);
+  const toggleService = (service: string) => {
+    setFormData((previous) => {
+      const selected = previous.floralServicesNeeded.includes(service);
       return {
-        ...prev,
-        floralServicesNeeded: exists
-          ? prev.floralServicesNeeded.filter((s) => s !== service)
-          : [...prev.floralServicesNeeded, service],
+        ...previous,
+        floralServicesNeeded: selected
+          ? previous.floralServicesNeeded.filter((item) => item !== service)
+          : [...previous.floralServicesNeeded, service],
       };
     });
   };
 
   return (
-    <div className="bg-surface dark:bg-surface-dark min-h-screen transition-colors duration-300">
-      
-      {/* Weddings Hero */}
-      <div className="relative py-20 sm:py-28 bg-body dark:bg-surface-dark-alt text-white overflow-hidden">
-        <img
-          src={OCCASIONS_IMAGE}
-          alt="Wedding floral styling by Floristería Edimar"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover opacity-25"
-        />
-        <div className="relative max-w-5xl mx-auto px-4">
-          <button
-            onClick={() => navigate('/services')}
-            className="inline-flex items-center space-x-2 text-xs uppercase tracking-widest font-sans text-muted-dark hover:text-white transition-colors mb-8"
+    <div className="min-h-screen bg-surface transition-colors duration-300 dark:bg-surface-dark">
+      <EditorialPageHero
+        eyebrow="Diseño floral para el día de tu historia"
+        title="Celebra en flor."
+        description="Desde una ceremonia íntima hasta una gran celebración, diseñamos piezas florales que se sienten tan personales como el momento."
+        image={OCCASIONS_IMAGE}
+        backLink={{ to: '/services', label: 'Todos los servicios' }}
+      >
+        <a
+          href="#consulta-boda"
+          className="inline-flex min-h-12 items-center gap-3 rounded-full bg-brand-light px-6 text-xs font-bold uppercase tracking-[0.16em] text-[#1D2923] transition-colors hover:bg-white"
+        >
+          Empezar a planear
+          <Calendar className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </EditorialPageHero>
+
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="grid items-start gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
+          <section
+            id="consulta-boda"
+            className="rounded-[1.75rem] border border-border bg-white p-5 dark:border-border-dark dark:bg-surface-dark-alt sm:p-8 lg:p-10"
+            aria-labelledby="wedding-form-heading"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Volver a Servicios</span>
-          </button>
-          <div className="text-center space-y-4">
-            <span className="text-xs uppercase tracking-[0.35em] font-sans font-medium text-brand-light">
-              BODAS Y EVENTOS FLORALES
-            </span>
-            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl tracking-[0.2em] font-light uppercase">
-              CELEBRA EN FLOR
-            </h1>
-            <p className="font-sans text-xs sm:text-sm tracking-widest text-muted-dark max-w-2xl mx-auto leading-relaxed">
-              Desde ceremonias íntimas hasta grandes celebraciones, diseñamos arreglos florales personalizados según tu visión.
-            </p>
-          </div>
-        </div>
-      </div>
+            <header className="mb-8">
+              <p className="section-eyebrow mb-3 text-brand dark:text-brand-light">
+                Cuéntanos tu idea
+              </p>
+              <h2 id="wedding-form-heading" className="font-serif text-3xl font-normal leading-tight text-heading dark:text-heading-dark sm:text-4xl">
+                Empecemos por imaginarlo.
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-subtle dark:text-subtle-dark">
+                Comparte los detalles que ya tienes. Al enviar, se abrirá WhatsApp con tu solicitud lista para revisar.
+              </p>
+            </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        
-        {/* Service Highlights */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-          <div className="bg-white dark:bg-surface-dark-alt p-8 border border-border dark:border-border-dark text-center space-y-3">
-            <HeartHandshake className="w-8 h-8 mx-auto text-brand" />
-            <h3 className="font-serif text-xl text-heading dark:text-heading-dark">Consultoría Personalizada</h3>
-            <p className="font-sans text-xs text-caption dark:text-caption-dark leading-relaxed">
-              Colaboramos estrechamente en muestras de color, selección de flor e imagenes de inspiración para que se adapten a la estética de tu espacio.
-            </p>
-          </div>
-
-          <div className="bg-white dark:bg-surface-dark-alt p-8 border border-border dark:border-border-dark text-center space-y-3">
-            <Sparkles className="w-8 h-8 mx-auto text-brand" />
-            <h3 className="font-serif text-xl text-heading dark:text-heading-dark">Arreglos Personalizados</h3>
-            <p className="font-sans text-xs text-caption dark:text-caption-dark leading-relaxed">
-              Arreglos florales, arcos de ceremonia, pasarelas y centros de mesa acorde a tu visión.
-            </p>
-          </div>
-
-          <div className="bg-white dark:bg-surface-dark-alt p-8 border border-border dark:border-border-dark text-center space-y-3">
-            <Calendar className="w-8 h-8 mx-auto text-brand" />
-            <h3 className="font-serif text-xl text-heading dark:text-heading-dark">Coordinación del Día</h3>
-            <p className="font-sans text-xs text-caption dark:text-caption-dark leading-relaxed">
-              Entrega completa gestionado por nuestro equipo.
-            </p>
-          </div>
-        </div>
-
-        {/* Wedding Inquiry Form */}
-        <div className="max-w-3xl mx-auto bg-white dark:bg-surface-dark-alt border border-border dark:border-border-dark p-8 sm:p-12 shadow-sm">
-          <div className="text-center mb-10 space-y-2">
-            <h2 className="font-serif text-2xl sm:text-3xl tracking-[0.15em] text-heading dark:text-heading-dark font-normal uppercase">
-              SOLICITUD DE CONSULTA DE BODA
-            </h2>
-            <p className="font-sans text-xs text-caption dark:text-caption-dark">
-              Cuéntanos sobre tu fecha próxima y tus aspiraciones florales. Responderemos dentro de 24 horas.
-            </p>
-          </div>
-
-          <form onSubmit={handleSubmit} className="space-y-6 text-left">
-            <div>
-              <label htmlFor="wedding-name" className="block text-xs uppercase tracking-wider font-sans font-semibold text-muted dark:text-muted-dark mb-2">
-                Nombre Completo *
-              </label>
-              <input
-                id="wedding-name"
-                type="text"
-                required
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full bg-surface dark:bg-surface-dark-muted border border-border dark:border-border-input-dark px-4 py-2.5 text-xs text-body dark:text-body-dark focus:outline-none focus:border-brand"
-                placeholder="ej. Clara & Mateo"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label htmlFor="wedding-date" className="block text-xs uppercase tracking-wider font-sans font-semibold text-muted dark:text-muted-dark mb-2">
-                  Fecha del Evento *
-                </label>
-                <input
-                  id="wedding-date"
-                  type="date"
-                  required
-                  value={formData.eventDate}
-                  onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })}
-                  className="w-full bg-surface dark:bg-surface-dark-muted border border-border dark:border-border-input-dark px-4 py-2.5 text-xs text-body dark:text-body-dark focus:outline-none focus:border-brand"
-                />
+            <form onSubmit={handleSubmit} className="space-y-6 text-left">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="wedding-name" className={labelClassName}>Nombre completo *</label>
+                  <input
+                    id="wedding-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    value={formData.name}
+                    onChange={(event) => setFormData({ ...formData, name: event.target.value })}
+                    className={inputClassName}
+                    placeholder="Tu nombre"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="wedding-phone" className={labelClassName}>WhatsApp de contacto *</label>
+                  <input
+                    id="wedding-phone"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    inputMode="tel"
+                    required
+                    value={formData.phone}
+                    onChange={(event) => setFormData({ ...formData, phone: event.target.value })}
+                    className={inputClassName}
+                    placeholder="+57 300 000 0000"
+                  />
+                </div>
               </div>
 
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div>
+                  <label htmlFor="wedding-date" className={labelClassName}>Fecha del evento *</label>
+                  <input
+                    id="wedding-date"
+                    name="eventDate"
+                    type="date"
+                    required
+                    value={formData.eventDate}
+                    onChange={(event) => setFormData({ ...formData, eventDate: event.target.value })}
+                    className={inputClassName}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="wedding-venue" className={labelClassName}>Lugar o ciudad</label>
+                  <input
+                    id="wedding-venue"
+                    name="venueLocation"
+                    type="text"
+                    value={formData.venueLocation}
+                    onChange={(event) => setFormData({ ...formData, venueLocation: event.target.value })}
+                    className={inputClassName}
+                    placeholder="Ciudad o lugar"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="wedding-guests" className={labelClassName}>Número de invitados</label>
+                  <input
+                    id="wedding-guests"
+                    name="guestCount"
+                    type="number"
+                    min="1"
+                    inputMode="numeric"
+                    value={formData.guestCount}
+                    onChange={(event) => setFormData({ ...formData, guestCount: Number(event.target.value) })}
+                    className={inputClassName}
+                  />
+                </div>
+              </div>
+
+              <fieldset>
+                <legend className={`${labelClassName} mb-3`}>¿Qué flores necesitas?</legend>
+                <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                  {floralServices.map((service) => {
+                    const inputId = `wedding-service-${service.toLowerCase().replace(/\s+/g, '-')}`;
+                    return (
+                      <label
+                        key={service}
+                        htmlFor={inputId}
+                        className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-border px-3 text-sm text-subtle transition-colors hover:border-brand dark:border-border-dark dark:text-subtle-dark dark:hover:border-brand-light"
+                      >
+                        <input
+                          id={inputId}
+                          name="floralServicesNeeded"
+                          type="checkbox"
+                          value={service}
+                          checked={formData.floralServicesNeeded.includes(service)}
+                          onChange={() => toggleService(service)}
+                          className="h-4 w-4 accent-brand"
+                        />
+                        <span>{service}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
               <div>
-                <label htmlFor="wedding-venue" className="block text-xs uppercase tracking-wider font-sans font-semibold text-muted dark:text-muted-dark mb-2">
-                  Ubicación del Lugar
-                </label>
+                <label htmlFor="wedding-colors" className={labelClassName}>Colores o estilo que imaginas</label>
                 <input
-                  id="wedding-venue"
+                  id="wedding-colors"
+                  name="colorPalette"
                   type="text"
-                  value={formData.venueLocation}
-                  onChange={(e) => setFormData({ ...formData, venueLocation: e.target.value })}
-                  className="w-full bg-surface dark:bg-surface-dark-muted border border-border dark:border-border-input-dark px-4 py-2.5 text-xs text-body dark:text-body-dark focus:outline-none focus:border-brand"
-                  placeholder="Ciudad, Hacienda o nombre del resort"
+                  value={formData.colorPalette}
+                  onChange={(event) => setFormData({ ...formData, colorPalette: event.target.value })}
+                  className={inputClassName}
+                  placeholder="Tonos, referencias o ambiente"
                 />
               </div>
-            </div>
 
-            <div>
-              <label htmlFor="wedding-services" className="block text-xs uppercase tracking-wider font-sans font-semibold text-muted dark:text-muted-dark mb-2">
-                Servicios Deseados
-              </label>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {['Ramo de Novia', 'Flores de Dama de Honor', 'Botonaduras', 'Arco de Ceremonia', 'Centros de Mesa', 'Otro'].map(
-                  (svc) => (
-                    <label key={svc} className="flex items-center space-x-2 text-xs text-subtle dark:text-subtle-dark cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={formData.floralServicesNeeded.includes(svc)}
-                        onChange={() => handleCheckboxToggle(svc)}
-                        className="accent-brand"
-                      />
-                      <span>{svc}</span>
-                    </label>
-                  )
-                )}
+              <div>
+                <label htmlFor="wedding-notes" className={labelClassName}>Cuéntanos un poco más</label>
+                <textarea
+                  id="wedding-notes"
+                  name="notes"
+                  rows={4}
+                  value={formData.notes}
+                  onChange={(event) => setFormData({ ...formData, notes: event.target.value })}
+                  className={`${inputClassName} min-h-32 resize-y`}
+                  placeholder="Referencias, ideas o detalles importantes..."
+                />
               </div>
+
+              <button
+                type="submit"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-heading px-6 text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-brand focus-visible:outline-offset-4 dark:bg-heading-dark dark:text-heading dark:hover:bg-brand dark:hover:text-white"
+              >
+                Solicitar una consulta
+                <HeartHandshake className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </form>
+          </section>
+
+          <aside className="space-y-4 lg:sticky lg:top-32">
+            <div className="rounded-[1.75rem] bg-[#1D2923] p-6 text-white sm:p-8">
+              <Sparkles className="mb-8 h-6 w-6 text-brand-light" aria-hidden="true" />
+              <p className="section-eyebrow text-brand-light">
+                Una celebración, a tu manera
+              </p>
+              <h2 className="mt-3 font-serif text-3xl leading-tight">
+                Un detalle pensado para cada instante.
+              </h2>
+              <ul className="mt-7 space-y-4 text-sm text-white/80">
+                {[
+                  'Alineamos el diseño con tu espacio y paleta.',
+                  'Combinamos arreglos y piezas de ceremonia.',
+                  'Te acompañamos para coordinar cada detalle floral.',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-light" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            <div>
-              <label htmlFor="wedding-notes" className="block text-xs uppercase tracking-wider font-sans font-semibold text-muted dark:text-muted-dark mb-2">
-                Notas Adicionales / Descripción de la Visión
-              </label>
-              <textarea
-                id="wedding-notes"
-                rows={4}
-                value={formData.notes}
-                onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                className="w-full bg-surface dark:bg-surface-dark-muted border border-border dark:border-border-input-dark px-4 py-2.5 text-xs text-body dark:text-body-dark focus:outline-none focus:border-brand"
-                placeholder="Compartenos más detalles de tu decoración..."
-              />
+            <div className="flex items-start gap-4 rounded-2xl border border-border bg-white p-5 dark:border-border-dark dark:bg-surface-dark-alt">
+              <Users className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
+              <p className="text-sm leading-6 text-subtle dark:text-subtle-dark">
+                ¿Todavía no tienes todos los detalles? No pasa nada; podemos empezar con una idea y definir el resto juntos.
+              </p>
             </div>
-
-            <button
-              type="submit"
-              className="w-full bg-brand hover:bg-brand-hover text-white text-xs tracking-[0.25em] font-sans font-semibold uppercase py-3.5 transition-colors"
-            >
-              SOLICITAR CONSULTA
-            </button>
-          </form>
-
+          </aside>
         </div>
-
       </div>
     </div>
   );

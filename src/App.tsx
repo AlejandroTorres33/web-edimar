@@ -6,7 +6,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { CategoryGrid } from './components/CategoryGrid';
 import { BotanicalBanner } from './components/BotanicalBanner';
-import { FeaturedArrangements } from './components/FeaturedArrangements';
+import { ProductCatalog } from './components/ProductCatalog';
 import { ShopPage } from './components/ShopPage';
 import { ServicesPage } from './components/ServicesPage';
 import { WeddingsPage } from './components/WeddingsPage';
@@ -45,9 +45,9 @@ function HomePage({ onQuickView }: { onQuickView: (p: Product) => void }) {
         description="Floristería Edimar - Arreglos florales personalizados, ramos, bouquets y decoración para bodas, eventos y ocasiones especiales en Villavicencio."
       />
       <Hero />
+      <ProductCatalog onQuickView={onQuickView} pageSize={8} variant="home" />
       <CategoryGrid />
       <BotanicalBanner />
-      <FeaturedArrangements onQuickView={onQuickView} limit={4} />
     </>
   );
 }

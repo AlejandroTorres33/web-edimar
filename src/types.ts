@@ -25,6 +25,7 @@ export interface WeddingInquiry {
 
 export interface EventInquiry {
   name: string;
+  phone: string;
   eventDate: string;
   eventType: string;
   venueLocation: string;

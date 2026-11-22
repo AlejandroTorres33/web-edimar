@@ -1,70 +1,80 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
 import { HERO_BOUQUET_IMAGE } from '../data/products';
-import { smoothScrollTo } from '../hooks/useReducedMotion';
 
-export const Hero: React.FC = () => {
-  const navigate = useNavigate();
+export const Hero: React.FC = () => (
+  <section className="relative overflow-hidden bg-[#F6F2EA] dark:bg-[#181D19]">
+    <div className="pointer-events-none absolute -left-32 top-12 h-80 w-80 rounded-full bg-[#E9D9CF]/60 blur-3xl dark:bg-brand/10" aria-hidden="true" />
+    <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-8 lg:py-16">
+      <div className="relative z-10 max-w-2xl">
+        <p className="section-eyebrow mb-5 inline-flex items-center gap-2 text-brand dark:text-brand-light">
+          <Sparkles className="h-4 w-4" aria-hidden="true" />
+          Arte floral hecha en Villavicencio
+        </p>
 
-  return (
-    <section className="relative w-full overflow-hidden bg-surface dark:bg-surface-dark transition-colors duration-300">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[520px] lg:min-h-[620px]">
-          
-          {/* Left Hero Image */}
-          <div className="relative h-[360px] sm:h-[450px] lg:h-auto overflow-hidden group">
-            <img
-              src={HERO_BOUQUET_IMAGE}
-              alt="Hand-tied blush ranunculus and rose botanical bouquet"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-40 lg:hidden" />
-          </div>
+        <h1 className="font-serif text-balance text-[clamp(3rem,8vw,6.5rem)] font-normal leading-[0.9] tracking-[-0.045em] text-[#202923] dark:text-[#F4F1EA]">
+          Flores que dicen
+          <span className="mt-1 block italic text-brand dark:text-brand-light">lo que sientes.</span>
+        </h1>
 
-          {/* Right Hero Content (Text & Call to Action) */}
-          <div className="flex flex-col justify-center px-6 sm:px-12 lg:px-16 py-12 lg:py-20 bg-surface dark:bg-hero-dark border-l-0 lg:border-l border-border dark:border-border-dark transition-colors duration-300">
-            <div className="max-w-xl space-y-6">
-              <span className="inline-block text-xs uppercase tracking-[0.3em] font-sans font-semibold text-brand dark:text-brand-light">
-                ARREGLOS FLORALES HECHOS CON AMOR
-              </span>
+        <p className="section-description mt-6 max-w-lg text-sm text-[#5D625C] dark:text-[#C7C9C1] sm:text-base">
+          Arreglos creados a mano para celebrar, agradecer y estar cerca en los momentos que importan.
+        </p>
 
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-heading dark:text-heading-dark font-normal leading-[1.15] tracking-tight">
-                Flores para esos momentos importantes
-              </h2>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="#catalogo-floral"
+            className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#25352B] px-6 text-xs font-bold uppercase tracking-[0.15em] text-white transition-colors hover:bg-brand focus-visible:outline-offset-4 dark:bg-brand-light dark:text-[#202923] dark:hover:bg-white"
+          >
+            Explorar catálogo
+            <ArrowDown className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <Link
+            to="/services"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-xs font-semibold uppercase tracking-[0.13em] text-[#344139] transition-colors hover:text-brand dark:text-[#E2E2D9] dark:hover:text-brand-light"
+          >
+            Bodas y eventos
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
 
-              <p className="font-sans text-sm sm:text-base text-subtle dark:text-subtle-dark leading-relaxed font-normal pt-1">
-                Conoce nuestras creaciones florales diseñadas para celebrar cada ocasión especial.
-              </p>
-
-              <div className="pt-4">
-                <button
-                  onClick={() => {
-                    navigate('/flowers');
-                    smoothScrollTo(0);
-                  }}
-                  className="inline-block bg-brand hover:bg-brand-hover dark:bg-brand dark:hover:bg-brand-light-hover text-white text-xs tracking-[0.25em] font-sans font-semibold uppercase px-8 py-4 transition-all duration-300 transform hover:-translate-y-0.5 shadow-sm hover:shadow-md focus:ring-2 focus:ring-offset-2 focus:ring-brand"
-                >
-                  CONOCE NUESTRO CATÁLOGO
-                </button>
-              </div>
-
-              {/* Minimal feature badges */}
-              <div className="grid grid-cols-2 gap-4 pt-8 border-t border-border dark:border-border-dark text-xs text-feature dark:text-feature-dark">
-                <div className="flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand"></span>
-                  <span>Envíos locales el mismo día</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand"></span>
-                  <span>Calidad y cuidado en cada detalle</span>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
+        <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#D9D5CB] pt-5 text-xs text-[#5D625C] dark:border-white/15 dark:text-[#C7C9C1]">
+          <span className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+            Envíos locales el mismo día
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+            Cada arreglo, hecho a mano
+          </span>
         </div>
       </div>
-    </section>
-  );
-};
+
+      <div className="relative mx-auto w-full max-w-[38rem] lg:ml-auto">
+        <div className="absolute -inset-3 rotate-2 rounded-[2rem] border border-brand/25 sm:-inset-5" aria-hidden="true" />
+        <div className="relative aspect-[4/4.5] overflow-hidden rounded-[1.5rem] bg-[#E8E2D8] dark:bg-surface-dark-muted sm:rounded-[2rem]">
+          <img
+            src={HERO_BOUQUET_IMAGE}
+            alt="Ramo artesanal de flores en tonos rosados"
+            fetchPriority="high"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101812]/45 via-transparent to-transparent" aria-hidden="true" />
+          <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4 text-white sm:bottom-6 sm:left-6 sm:right-6">
+            <div>
+              <p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-white/75 sm:text-[10px]">
+                Diseñado para emocionar
+              </p>
+              <p className="mt-1 font-serif text-2xl sm:text-3xl">Un detalle único.</p>
+            </div>
+            <span className="rounded-full border border-white/40 px-3 py-2 text-[9px] uppercase tracking-[0.16em] sm:text-[10px]">
+              Edimar · Meta
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
